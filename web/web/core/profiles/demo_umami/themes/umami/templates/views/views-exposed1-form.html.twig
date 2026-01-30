@@ -1,0 +1,36 @@
+{#
+/**
+ * @file
+ * Views exposed form template.
+ *
+ * Adds Bootstrap grid support without using Views row classes.
+ */
+#}
+
+{% if exposed %}
+  <form{{ attributes }}>
+    <div class="row g-3 views-exposed-form">
+
+      {% for key, item in exposed %}
+        {% if key not in ['submit', 'reset'] %}
+          <div class="col-12 col-md-2 col-lg-3">
+            {{ item }}
+          </div>
+        {% endif %}
+      {% endfor %}
+
+      {% if exposed.submit is defined %}
+        <div class="col-12 col-md-2 col-lg-3">
+          {{ exposed.submit }}
+        </div>
+      {% endif %}
+
+      {% if exposed.reset is defined %}
+        <div class="col-12 col-md-2 col-lg-3">
+          {{ exposed.reset }}
+        </div>
+      {% endif %}
+
+    </div>
+  </form>
+{% endif %}

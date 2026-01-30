@@ -1,0 +1,28 @@
+<?php
+
+/**
+ * @file
+ * Module to add Bootstrap columns to Advanced Search exposed filters.
+ */
+
+function recipe_exposed_form_preprocess_views_exposed_form(&$variables) {
+  // Make sure 'view' exists and is an object
+  if (isset($variables['view']) && is_object($variables['view'])) {
+
+    // Only apply to the Advanced Search view
+    if ($variables['view']->id() === 'advanced_search') {
+
+      // Make sure #info exists and is an array
+      if (!empty($variables['form']['#info']) && is_array($variables['form']['#info'])) {
+
+        foreach ($variables['form']['#info'] as $key => $info) {
+          if (isset($variables['form'][$key]['#attributes']['class']) && is_array($variables['form'][$key]['#attributes']['class'])) {
+            $variables['form'][$key]['#attributes']['class'][] = 'col-12';
+            $variables['form'][$key]['#attributes']['class'][] = 'col-md-2';
+            $variables['form'][$key]['#attributes']['class'][] = 'col-lg-3';
+          }
+        }
+      }
+    }
+  }
+}

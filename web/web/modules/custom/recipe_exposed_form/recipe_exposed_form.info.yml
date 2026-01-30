@@ -1,0 +1,5 @@
+name: Recipe Exposed Form
+type: module
+description: 'Add Bootstrap columns to Advanced Search exposed filters.'
+core_version_requirement: ^10
+package: Custom

@@ -1,0 +1,28 @@
+# Drupal
+/web/sites/*/files
+/web/sites/*/private
+/web/sites/*/settings.php
+/web/sites/*/services.yml
+
+# Vendors
+/vendor
+/web/vendor
+
+# Contrib
+/web/modules/contrib
+/web/themes/contrib
+
+# Cache
+/web/sites/*/files/php
+/web/sites/*/files/css
+/web/sites/*/files/js
+
+# Docker
+.env
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
